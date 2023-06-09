@@ -9,16 +9,10 @@
   let enable_sharps = true;
   let number = 1;
 
-  /** Fisher-Yates array shuffle*/
-  function shuffleArray(source: string[]): string[] {
-    const array = [...source];
-    for (let idx = array.length - 1; idx > 0; idx -= 1) {
-      const swap_idx = Math.floor(Math.random() * (idx + 1));
-      const temp_item = array[idx];
-      array[idx] = array[swap_idx];
-      array[swap_idx] = temp_item;
-    }
-    return array;
+  function getRandomInt(min: number, max: number): number {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min) + min); // The maximum is exclusive and the minimum is inclusive
   }
 
   $: {
@@ -27,8 +21,12 @@
       ...(enable_flats ? flats : []),
       ...(enable_sharps ? sharps : []),
     ];
-    collected = [...collected, ...collected, ...collected, ...collected];
-    chosen = shuffleArray(collected).slice(0, number);
+    let temp = [];
+    for (let i = 0; i < number; i += 1) {
+      let index = getRandomInt(0, collected.length);
+      temp.push(collected[index]);
+    }
+    chosen = temp;
   }
 </script>
 
@@ -76,12 +74,10 @@
     flex-wrap: wrap;
     max-width: 400px;
     margin-top: 1rem;
-    /* border: 1px solid rebeccapurple; */
   }
   .note {
     font-size: 2rem;
     flex-basis: 3rem;
     margin-right: 0.5rem;
-    /* border: 1px solid grey; */
   }
 </style>
