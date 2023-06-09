@@ -21,6 +21,9 @@
 
 </main>
 <style>
+  details {
+    margin: 2rem 0;
+  }
   summary {
     text-align: left;
   }
