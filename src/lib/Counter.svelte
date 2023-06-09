@@ -15,6 +15,10 @@
     return Math.floor(Math.random() * (max - min) + min); // The maximum is exclusive and the minimum is inclusive
   }
 
+  $: noneEnabled = [
+    enable_naturals, enable_flats, enable_sharps,
+  ].every(v => !v)
+
   $: {
     let collected = [
       ...(enable_naturals ? natural_notes : []),
@@ -62,11 +66,15 @@
   <label for="flats">Flats</label>
 </div>
 
+{#if noneEnabled}
+  <p class="warning">No note types are enabled.</p>
+{:else}
 <div class="note-container">
   {#each chosen as note}
     <div class="note">{note}</div>
   {/each}
 </div>
+{/if}
 
 <style>
   .note-container {
@@ -79,5 +87,11 @@
     font-size: 2rem;
     flex-basis: 3rem;
     margin-right: 0.5rem;
+  }
+  .warning {
+    color: darkred;
+    border: 1px solid darkred;
+    border-radius: 10px;
+    padding: 0.25rem;
   }
 </style>
