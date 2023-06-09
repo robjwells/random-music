@@ -34,17 +34,17 @@
 
 <div>
   <label for="count">Count</label>
-  <input type="number" name="count" bind:value={number} />
+  <input type="number" id="count" name="count" bind:value={number} />
 </div>
 <div>
-  <input type="checkbox" name="naturals" bind:checked={enable_naturals} />
+  <input type="checkbox" id="naturals" name="naturals" bind:checked={enable_naturals} />
   <label for="naturals">Naturals</label>
 
-  <input type="checkbox" name="Sharps" bind:checked={enable_sharps} />
-  <label for="Sharps">Sharps</label>
+  <input type="checkbox" id="sharps" name="Sharps" bind:checked={enable_sharps} />
+  <label for="sharps">Sharps</label>
 
-  <input type="checkbox" name="Flats" bind:checked={enable_flats} />
-  <label for="Flats">Flats</label>
+  <input type="checkbox" id="flats" name="Flats" bind:checked={enable_flats} />
+  <label for="flats">Flats</label>
 </div>
 
 <div class="note-container">
