@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { getRandomInt } from "./util";
   let natural_notes = ["A", "B", "C", "D", "E", "F", "G"];
   let flats = natural_notes.map((n) => `${n}♭`);
   let sharps = natural_notes.map((n) => `${n}♯`);
@@ -8,12 +9,6 @@
   let enable_flats = true;
   let enable_sharps = true;
   let number = 1;
-
-  function getRandomInt(min: number, max: number): number {
-    min = Math.ceil(min);
-    max = Math.floor(max);
-    return Math.floor(Math.random() * (max - min) + min); // The maximum is exclusive and the minimum is inclusive
-  }
 
   $: noneEnabled = [
     enable_naturals, enable_flats, enable_sharps,

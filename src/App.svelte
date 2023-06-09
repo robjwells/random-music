@@ -1,5 +1,6 @@
 <script lang="ts">
   import Counter from './lib/Counter.svelte'
+  import Scale from './lib/Scale.svelte'
 </script>
 
 <main>
@@ -12,7 +13,10 @@
     </div>
   </details>
   <details >
-    <summary>Numbers</summary>
+    <summary>Scale</summary>
+    <div class="card">
+      <Scale />
+    </div>
   </details>
 
 </main>
