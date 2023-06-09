@@ -34,13 +34,30 @@
 
 <div>
   <label for="count">Count</label>
-  <input type="number" id="count" name="count" bind:value={number} />
+  <input
+    type="number"
+    inputmode="numeric"
+    min="1"
+    id="count"
+    name="count"
+    bind:value={number}
+  />
 </div>
 <div>
-  <input type="checkbox" id="naturals" name="naturals" bind:checked={enable_naturals} />
+  <input
+    type="checkbox"
+    id="naturals"
+    name="naturals"
+    bind:checked={enable_naturals}
+  />
   <label for="naturals">Naturals</label>
 
-  <input type="checkbox" id="sharps" name="Sharps" bind:checked={enable_sharps} />
+  <input
+    type="checkbox"
+    id="sharps"
+    name="Sharps"
+    bind:checked={enable_sharps}
+  />
   <label for="sharps">Sharps</label>
 
   <input type="checkbox" id="flats" name="Flats" bind:checked={enable_flats} />
@@ -57,12 +74,14 @@
   .note-container {
     display: flex;
     flex-wrap: wrap;
-    max-width: 100vw;
+    max-width: 400px;
+    margin-top: 1rem;
+    /* border: 1px solid rebeccapurple; */
   }
   .note {
-    font-size: 5vh;
-    width: 15vw;
-    margin: 0.25em 0.5em;
-    border: 1px solid grey;
+    font-size: 2rem;
+    flex-basis: 3rem;
+    margin-right: 0.5rem;
+    /* border: 1px solid grey; */
   }
 </style>
