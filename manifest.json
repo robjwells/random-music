@@ -1,0 +1,13 @@
+{
+    "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+    "name": "Random Music",
+    "display": "fullscreen",
+    "icons": [
+        {
+            "src": "https://placekitten.com/256/256",
+            "sizes": "256x256"
+        }
+    ],
+    "start_url": "/",
+    "scope": "/"
+}
